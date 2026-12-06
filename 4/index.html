@@ -698,6 +698,8 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   if(location.hash&&document.getElementById(location.hash.slice(1))) start=location.hash.slice(1);
   else{ try{ var last=localStorage.getItem("pickle-guide-last"); if(last&&document.getElementById(last))start=last; }catch(e){} }
   show(start,false,true);
+  /* 해시로 들어와도 제목·진행률이 보이도록 맨 위로 */
+  setTimeout(function(){ window.scrollTo({top:0,behavior:"instant"}); },60);
 
   /* ── 글자 크게 · 전체 인쇄 ── */
   var big=document.getElementById("t-big");
