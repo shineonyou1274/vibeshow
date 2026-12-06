@@ -64,7 +64,8 @@ main{padding-block:34px 60px;padding-inline:clamp(16px,4vw,56px)}
 
 section{max-width:880px}
 section[hidden]{display:none}
-
+main section[hidden]:target{display:block}
+main:has(section:target) section#s00:not(:target){display:none}
 section h2{font-weight:800;font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0 0 6px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-wrap:balance;color:#4a3d5c;letter-spacing:-.02em}
 section h2 .no{font-family:var(--f-mono);font-size:13px;font-weight:700;color:#fff;background:var(--pink);padding:3px 11px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 2px 0 #e06b8c;letter-spacing:0}
 section h2 .tm{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--muted);background:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 10px}
@@ -206,12 +207,12 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <div class="brand">
     <div class="k">교원 연수 · 피클 편</div>
     <b>생각하는 대로,<br>맡길 수 있는 비서</b>
-    <span>초기 설정 5단계 · 기능 7가지 · Q&amp;A</span>
+    <span>초기 설정 · 기능 7가지 · 실습 5단계</span>
   </div>
   <nav aria-label="회차 이동" class="round"><a href="../" title="1회차">1</a><a href="../2/" title="2회차">2</a><a href="../3/" title="3회차">3</a><a href="./" aria-current="page" title="4회차">4</a></nav><p class="round-help">숫자를 누르면 그 회차 자료로 이동</p>
   <nav id="menu">
     <a href="#s00" data-title="이 자료 쓰는 법"><span class="n">00</span>이 자료 쓰는 법</a>
-    <div class="grp"><em>1</em> 초기 설정 · 약 20분</div>
+    <div class="grp"><em>1</em> 초기 설정 · 15분</div>
     <a href="#s01" data-title="설치와 첫 로그인"><span class="n">01</span>설치와 첫 로그인</a>
     <a href="#s02" data-title="알림 설정"><span class="n">02</span>알림 설정</a>
     <a href="#s03" data-title="나의 피클 맞추기"><span class="n">03</span>나의 피클 맞추기</a>
@@ -222,22 +223,28 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <a href="#s07" data-title="예약한 작업"><span class="n">②</span>예약한 작업</a>
     <a href="#s08" data-title="문서·파일·보관함"><span class="n">③</span>문서·파일·보관함</a>
     <a href="#s09" data-title="외부 서비스 연결"><span class="n">④</span>외부 서비스 연결</a>
-    <a href="#s10" data-title="연락처"><span class="n">⑤</span>연락처</a>
+    <a href="#s10" data-title="피클 친구"><span class="n">⑤</span>피클 친구</a>
     <a href="#s11" data-title="기억 관리"><span class="n">⑥</span>기억 관리</a>
     <a href="#s12" data-title="사용량·한도"><span class="n">⑦</span>사용량·한도</a>
     <div class="grp"><em>Q</em> 참고</div>
-    <a href="#s13" data-title="Q&amp;A · 프롬프트 모음"><span class="n">Q</span>Q&amp;A · 프롬프트</a>
+    <a href="#s13" data-title="Q&amp;A · 막혔을 때"><span class="n">Q</span>Q&amp;A · 막혔을 때</a>
+    <div class="grp"><em>3</em> 실습 프롬프트 · 단계별</div>
+    <a href="#s14" data-title="공통 첫 실습 · 맛집·여행"><span class="n">P1</span>공통 첫 실습 · 맛집·여행</a>
+    <a href="#s15" data-title="수업·교무 실무 실습"><span class="n">P2</span>수업·교무 실무 실습</a>
+    <a href="#s16" data-title="상황별 선택 실습"><span class="n">P3</span>상황별 선택 실습</a>
+    <a href="#s17" data-title="나만의 설정·외부 연결"><span class="n">P4</span>나만의 설정·외부 연결</a>
+    <a href="#s18" data-title="HTML 제작·Netlify 배포"><span class="n">P5</span>HTML·Netlify 배포</a>
   </nav>
 </aside>
 
 <main>
 <header class="head">
-  <div class="k">바이브코딩 교원 연수 · 4회차 / 4회차</div>
-  <h1>피클 <em>초기 설정</em>과<br>일곱 가지 기능</h1>
+  <div class="k">피클 앱 안내 · 초기 설정 / 기능 상세</div>
+  <h1>피클 <em>초기 설정</em>과<br>단계별 실습 가이드</h1>
   <p>목차에서 번호를 누르면 그 단계만 화면에 나타납니다. 키보드 ← → 로도 넘길 수 있어요. 프롬프트는 복사 버튼으로 가져다 쓰고, 노란색 <mark class="fill">[ ]</mark> 칸만 우리 학교·학급 상황으로 바꾸면 됩니다. 화면 이름은 피클 앱의 한국어 표기를 그대로 적었어요.</p>
   <span class="legend">노란 칸 <mark class="fill">[이렇게]</mark> = 내 상황으로 바꿔 넣는 자리</span>
   <div class="tools">
-    <span class="st" id="prog-t" aria-live="polite">1 / 14</span>
+    <span class="st" id="prog-t">1 / 14</span>
     <button type="button" id="t-big" aria-pressed="false">글자 크게</button>
     <button type="button" id="t-print">전체 인쇄</button>
   </div>
@@ -245,7 +252,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 </header>
 
 <!-- ═══════════ 00 ═══════════ -->
-<section id="s00"><div class="box warn"><b class="t">연수 전에 확인해 주세요</b><p>실제 학생·학부모 개인정보와 상담·건강 정보는 입력하지 마세요. 2026-11-16 공식 도움말 기준으로 정리했습니다. 기기·계정·앱 버전에 따라 화면이 다를 수 있으며, 결과와 예약 상태는 앱에서 직접 확인하세요. 업무 계정 연결 전 학교의 사용 기준도 확인하세요.</p></div>
+<section id="s00">
   <h2><span class="no">00</span>이 자료 쓰는 법</h2>
   <p class="meta">읽는 데 2분 · 피클을 처음 켜는 사람 기준</p>
   <p class="lead">피클은 브라우저에서 쓰는 챗봇이 아니라 <b>폰에 설치하는 AI 비서 앱</b>이에요. 이 자료는 ① 켜자마자 해 둘 초기 설정 5가지, ② 실제로 맡길 수 있는 기능 7가지, ③ 자주 막히는 곳 — 이 세 가지만 담았습니다.</p>
@@ -257,18 +264,18 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   </div>
 
   <div class="box butter">
-    <b class="t">연수는 스마트폰 앱으로 진행해요</b>
-    <p>아이폰·안드로이드 앱 기준입니다. <b>폰을 옆에 두고</b> 따라 해 주세요. 일부 Mac은 앱스토어 호환 조건에 따라 앱을 쓸 수 있습니다. 3D 생명체는 iOS 전용이며, 단색·자음 모습에서는 3D 월드 메뉴가 흐리게 표시되고 입장할 수 없습니다.</p>
+    <b class="t">피클에는 PC 웹 버전이 없어요</b>
+    <p>아이폰·안드로이드 앱으로만 쓸 수 있습니다. 노트북에서는 열리지 않으니 <b>폰을 옆에 두고</b> 따라 해 주세요. (3D 월드는 아이폰 전용이고, 안드로이드·단색·자음 모습에서는 3D 월드 메뉴가 아예 없습니다.)</p>
   </div>
 
   <h3>한눈에 보는 순서</h3>
   <div class="cards">
     <div class="card pk"><div class="k">SETUP 5</div><b>초기 설정</b><p>01 설치와 첫 로그인 · 02 알림 설정 · 03 나의 피클 맞추기 · 04 정보 공개 범위 · 05 학생 정보 3원칙</p></div>
-    <div class="card sk"><div class="k">WORK 7</div><b>기능 상세</b><p>① 일상·출장 ② 예약한 작업 ③ 문서·보관함 ④ 외부 연결 ⑤ 연락처 ⑥ 기억 ⑦ 사용량</p></div>
+    <div class="card sk"><div class="k">WORK 7</div><b>기능 상세</b><p>① 일상·출장 ② 예약한 작업 ③ 문서·보관함 ④ 외부 연결 ⑤ 피클 친구 ⑥ 기억 ⑦ 사용량</p></div>
     <div class="card bt"><div class="k">HELP</div><b>막힐 때</b><p>13번 Q&amp;A에 증상별로 정리해 뒀습니다. 복사용 프롬프트 모음도 같은 곳에 있어요.</p></div>
   </div>
 
-  <p>앱은 아래쪽 탭 네 개로 움직입니다 — <b>기본 채팅</b>(대화방, 앱을 열면 여기), <b>둘러보기</b>(맡길 만한 일 카드), <b>보관함</b>(주고받은 파일·사진), <b>나의 피클</b>(내 계정과 모든 설정). 화면 왼쪽 위 메뉴 버튼을 누르면 <b>연락처</b>·<b>추가 대화</b>·<b>검색</b>이 나옵니다.</p>
+  <p>앱은 아래쪽 탭 네 개로 움직입니다 — <b>기본 채팅</b>(대화방, 앱을 열면 여기), <b>둘러보기</b>(맡길 만한 일 카드), <b>보관함</b>(주고받은 파일·사진), <b>나의 피클</b>(내 계정과 모든 설정). 화면 왼쪽 위 메뉴 버튼을 누르면 <b>친구</b>·<b>추가 대화</b>·<b>검색</b>이 나옵니다.</p>
   <p class="meta" style="margin-top:10px">화면 문구와 메뉴 이름은 앱 버전에 따라 조금 다를 수 있어요. 순서와 위치는 같으니 비슷한 이름을 찾아 눌러 주세요.</p>
 </section>
 
@@ -282,7 +289,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <ol class="steps">
     <li>폰의 앱스토어(아이폰) 또는 플레이스토어(안드로이드)에서 <b>Pickle</b>을 설치합니다.</li>
     <li>앱을 열고 화면 안내에 따라 로그인합니다. 로그인하면 바로 <b>기본 채팅</b> 탭이 열려요.</li>
-    <li><span class="path"><b>나의 피클</b><i>›</i><b>내 계정</b></span> 에서 내 <b>피클 ID</b>·전화번호·생년월일이 맞는지 확인합니다. 피클 ID는 다른 사람이 나를 연락처에 저장할 때 쓰는 이름이에요.</li>
+    <li><span class="path"><b>나의 피클</b><i>›</i><b>내 계정</b></span> 에서 내 <b>피클 ID</b>·전화번호·생년월일이 맞는지 확인합니다. 피클 ID는 친구가 나를 찾을 때 쓰는 이름이에요.</li>
     <li>홈 화면에서 바로 부르고 싶다면 <span class="path"><b>나의 피클</b><i>›</i><b>홈 화면 위젯</b></span> 에서 위젯을 추가합니다. 위젯을 넣으면 이 줄은 목록에서 사라져요.</li>
     <li>앱 글자가 영어·일본어로 보이면 <span class="path"><b>나의 피클</b><i>›</i><b>언어</b></span> 에서 한국어로 바꿉니다. (아이폰은 폰 설정 앱으로 안내하고, 안드로이드는 앱 안에서 바로 바뀝니다.)</li>
   </ol>
@@ -313,13 +320,13 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
       <tr><td><b>전체 스위치</b>(맨 위)</td><td>아래 항목들의 알림을 한 번에 켜고 끕니다. 먼저 이 스위치가 켜져 있어야 해요.</td></tr>
       <tr><td><b>새 친구 요청</b></td><td>누군가 나에게 친구 요청을 보냈을 때 알려 줍니다.</td></tr>
       <tr><td><b>친구 요청 수락</b></td><td>내가 보낸 요청이 받아들여졌을 때 알려 줍니다.</td></tr>
-      <tr><td><b>{이름}하고 다른 피클의 대화</b></td><td>내 피클이 상대 피클과 이야기해 답이 왔을 때 알려 줍니다. 전언을 자주 쓸 거라면 꼭 켜 두세요.</td></tr>
+      <tr><td><b>{이름}하고 다른 피클의 대화</b></td><td>내 피클이 친구 피클과 이야기해 답이 왔을 때 알려 줍니다. 전언을 자주 쓸 거라면 꼭 켜 두세요.</td></tr>
     </table>
   </div>
 
   <div class="box warn">
     <b class="t">전체 스위치는 함부로 끄지 마세요</b>
-    <p>전체를 끄면 앱 알림이 모두 조용해집니다. 예약한 작업의 결과는 채팅방에 남아 있어 나중에 볼 수 있지만, 예약 알림·브리핑을 알림으로 받고 싶다면 <b>전체는 켜 두고 필요한 항목만</b> 조정하는 쪽이 안전해요.</p>
+    <p>전체를 끄면 앱 알림이 모두 조용해집니다. 예약한 작업의 결과는 채팅방에 남아 있어 나중에 볼 수 있지만, 전화 알람·브리핑을 알림으로 받고 싶다면 <b>전체는 켜 두고 필요한 항목만</b> 조정하는 쪽이 안전해요.</p>
     <p>알림이 아예 안 온다면 폰 설정의 알림 허용도 함께 확인해 주세요.</p>
   </div>
 </section>
@@ -363,18 +370,18 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <p><span class="path"><b>나의 피클</b><i>›</i><b>정보 공개 범위 설정</b></span></p>
 
   <div class="kv">
-    <div><span class="tagk">관계 단계</span><b>상대 피클이 물었을 때 말해도 되는 범위를 관계별로 정합니다.</b> <b>전부 공유하는 사이 / 친한 사이 / 알고 지내는 사이 / 처음 보는 사이</b> 네 단계예요. 연락처의 사람마다 단계를 정해 두면, 가까운 사이일수록 더 많이 말합니다. 이 안에 <b>‘내가 비었는지만 알리기’</b>가 있어요 — 켜면 일정 질문에 ‘비어 있음 / 바쁨’까지만 답하고, 닫아 둔 캘린더는 열지 않습니다.</div>
+    <div><span class="tagk">친구</span><b>친구의 피클이 물었을 때 말해도 되는 범위.</b> 이 안에 <b>‘내가 비었는지만 알리기’</b>가 있어요 — 켜면 일정 질문에 ‘비어 있음 / 바쁨’까지만 답하고, 닫아 둔 캘린더는 열지 않습니다.</div>
     <div><span class="tagk">사람별</span><b>특정 사람에게만 다르게.</b> 같은 부서 동료에게는 업무 일정까지, 지인에게는 아무것도 안 알리기처럼 사람마다 따로 정할 수 있어요.</div>
     <div><span class="tagk">연결</span><b>어떤 연결 앱(캘린더·메일 등)의 내용을 다른 사람과의 대화에서 읽어도 되는지.</b> 연결했다고 내용이 자동으로 공개되지는 않습니다. 읽을 수 있는 것과 말해도 되는 것은 따로예요.</div>
-    <div><span class="tagk">누구에게도 말하지 않는 것</span><b>어떤 관계 단계에서도 나가지 않는 항목.</b> 상담·건강·가족 관련처럼 남에게 알려질 이유가 없는 것은 여기에 두세요.</div>
+    <div><span class="tagk">절대 공유 안 함</span><b>어떤 경우에도 나가지 않는 항목.</b> 상담·건강·가족 관련처럼 남에게 알려질 이유가 없는 것은 여기에 두세요.</div>
   </div>
 
   <div class="tbl">
     <table>
       <tr><th>옆자리 선생님 피클이 묻는다면</th><th>이렇게 답이 달라집니다</th></tr>
-      <tr><td>“내일 오후에 비어 있어?”</td><td>상대의 관계 단계에서 일정이 열려 있으면 빈 시간을 알려 주고, <b>‘내가 비었는지만 알리기’</b>가 켜져 있으면 “비어 있음”까지만 답합니다.</td></tr>
+      <tr><td>“내일 오후에 비어 있어?”</td><td>친구 범위가 열려 있으면 빈 시간을 알려 주고, <b>‘내가 비었는지만 알리기’</b>가 켜져 있으면 “비어 있음”까지만 답합니다.</td></tr>
       <tr><td>“무슨 회의 있어?”</td><td>사람별 설정에서 이 사람을 ‘비어 있음/바쁨만’으로 두면 회의 이름은 말하지 않습니다.</td></tr>
-      <tr><td>“요즘 뭐 준비해?”</td><td>‘누구에게도 말하지 않는 것’에 넣어 둔 내용은 어떤 질문에도 나가지 않습니다.</td></tr>
+      <tr><td>“요즘 뭐 준비해?”</td><td>절대 공유 안 함에 넣어 둔 내용은 어떤 질문에도 나가지 않습니다.</td></tr>
     </table>
   </div>
 
@@ -383,11 +390,21 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <p>정보 공개 범위는 <b>사람에게 말하는 범위</b>를 정합니다. AI가 내 대화를 처리하는 것과, 운영·장애 대응·안전·법적 의무를 위해 권한을 받은 운영진이 기록을 열람하는 것은 이 스위치로 꺼지지 않아요. 내부 열람은 팀 인증을 거치고 기록이 남습니다.</p>
   </div>
 
-  <h3>AI 학습 설정과 정책 시행일</h3><div class="box lav"><b class="t">현재 적용 방침과 앞으로 적용될 방침을 구분하세요</b><p>2026-11-16 확인 기준, <a href="https://pickle.com/ko/privacy-policy/2026-11-12" target="_blank" rel="noopener">11월 12일 시행 방침</a>은 이용자의 대화·기억·콘텐츠로 AI 모델을 학습하거나 미세 조정하지 않는다고 안내합니다.</p><p><a href="https://pickle.com/ko/privacy-policy" target="_blank" rel="noopener">최신 게시 방침</a>에는 2026년 12월 8일 시행일과 선택 동의 방식의 자체 모델 학습이 안내되어 있습니다. 이 미래 시행 내용을 현재 적용 중인 것으로 읽지 마세요. 해당 방침에서는 동의 후 기록만 학습 대상이며, 끄면 이후 기록이 제외됩니다. 이미 학습을 마친 모델에서는 개별 기록을 분리해 삭제할 수 없다고 설명합니다.</p><p>AI가 답을 만들기 위해 데이터를 처리하는 것과 모델 학습은 다릅니다. 실제 이용 시 적용되는 방침의 시행일, 처리 업체, 보관 기간과 앱 설정을 함께 확인하세요.</p></div>
+  <h3>피클 개선에 함께하기</h3>
+  <p><span class="path"><b>나의 피클</b><i>›</i><b>내 계정</b><i>›</i><b>피클 개선에 함께하기</b></span></p>
+  <ul class="plain">
+    <li><b>켜면</b> — 내 대화와 작업 기록이 피클이 직접 운영하는 AI 모델 학습에 쓰일 수 있습니다.</li>
+    <li><b>끄면</b> — 학습에 쓰이지 않습니다.</li>
+    <li><b>이 설정과 관계없이 학습에 쓰이지 않는 것</b> — 함께한 추억(기억) 파일, 카메라로 본 화면, 연결한 계정의 데이터, 저장한 카드·로그인 정보.</li>
+  </ul>
+  <div class="box">
+    <b class="t">두 가지를 구분해서 기억하세요</b>
+    <p>① <b>학습</b> — 위 스위치로 정합니다. ② <b>답변을 만들기 위한 처리</b> — 대화 내용은 답을 만들기 위해 AI 처리 업체로 전달될 수 있고, 일부 업체는 이용 약관에 따라 짧게 보관할 수 있습니다. 이건 학습 설정과 별개예요.</p>
+  </div>
   <div class="box mint">
     <b class="t">카드·비밀번호는 따로 보관됩니다</b>
     <p class="pathline"><span class="path"><b>나의 피클</b><i>›</i><b>결제 수단</b></span></p>
-    <p>폰의 암호나 지문·얼굴 인증을 거쳐야 열립니다. 공식 안내에 따르면 카드 번호·CVC는 AI에 전달되지 않지만, 끝 4자리·유효기간·명의자·우편번호는 AI가 읽을 수 있습니다. 저장한 사이트 로그인은 <b>연결된 앱 및 서비스 → 사이트 상세</b>에서 관리해요.</p>
+    <p>폰의 암호나 지문·얼굴 인증을 거쳐야 열리고, 피클은 저장된 카드 내용을 읽지 못합니다. 저장한 사이트 로그인은 <b>연결된 앱 및 서비스 → 사이트 상세</b>에서 관리해요.</p>
   </div>
 </section>
 
@@ -398,9 +415,9 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <p class="lead">피클은 대화를 기억하고 파일로 만들어 주는 도구입니다. 그래서 한 번 넣은 정보가 <b>대화 · 함께한 추억 · 보관함</b>에 남아요. 지우는 것보다 <b>처음부터 넣지 않는 것</b>이 훨씬 쉽습니다.</p>
 
   <div class="cards">
-    <div class="card pk"><div class="k">원칙 ①</div><b>실제 학생 정보는 넣지 않기</b><p>실제 학생의 이름이나 식별 가능한 정보는 입력하지 말고, 연습에는 가상의 사례를 사용하세요.</p></div>
-    <div class="card bt"><div class="k">원칙 ②</div><b>고유식별정보는 넣지 않기</b><p>주민번호·생년월일·전화번호·주소 등 개인정보는 입력하지 않습니다. 실제 명단 없이 빈 양식만 만드세요.</p></div>
-    <div class="card mt"><div class="k">원칙 ③</div><b>민감한 내용은 넣지 않기</b><p>상담·건강·생활기록 등은 요약하거나 가명으로 바꿔도 특정될 수 있습니다. 실제 사례 대신 가상의 사례를 사용하세요.</p></div>
+    <div class="card pk"><div class="k">원칙 ①</div><b>이름은 가명으로</b><p>“김○○”보다 <b>“학생 7”</b>이 안전해요. 학년·반·성별까지만 쓰고 이름은 빼세요.</p></div>
+    <div class="card bt"><div class="k">원칙 ②</div><b>고유식별정보는 넣지 않기</b><p>주민번호·생년월일·전화번호·주소는 입력하지 않습니다. 명단이 필요하면 번호만 있는 표로 시작하세요.</p></div>
+    <div class="card mt"><div class="k">원칙 ③</div><b>민감한 내용은 요지만</b><p>상담·건강·생활기록부 원문 대신 “지각이 잦은 2학년 남학생”처럼 <b>사실만 요약</b>해서 묻습니다.</p></div>
   </div>
 
   <div class="box warn">
@@ -417,10 +434,12 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <p>가정통신문처럼 이름이 들어가야 하는 문서는 <b>이름 칸을 비운 채로</b> 받아서, 엑셀·한글에서 내가 직접 채우는 방식이 가장 안전합니다. 피클에게는 “이름 칸은 빈칸으로 두고 번호만 넣어 줘”라고 미리 말해 두세요.</p>
   </div>
 
-  <h3>실제 명단 없이 빈 점검표 만들기</h3>
+  <h3>명단을 가명으로 바꿔 달라고 할 때</h3>
   <div class="prompt">
-    <div class="bar"><span>빈 점검표 만들기<small>05 · 개인정보</small></span><button type="button" class="copy">복사</button></div>
-    <pre>실제 명단을 입력하지 않고, 번호·제출 여부·메모 칸만 있는 빈 점검표를 엑셀(.xlsx)로 만들어 줘. 인쇄하면 A4 한 장에 들어오게 해 줘.</pre>
+    <div class="bar"><span>명단 가명 처리<small>05 · 개인정보</small></span><button type="button" class="copy">복사</button></div>
+    <pre>아래 명단에서 이름은 <mark class="fill">[학생 1]</mark>부터 순서대로 바꾸고, 전화번호·주소·생년월일 열은 지운 표를 엑셀(.xlsx)로 만들어 줘.
+원래 이름이 파일 어디에도 남지 않게 하고, 인쇄하면 A4 한 장에 들어오게 해 줘.
+표가 완성되면 원본 이름을 지운 상태로 보관함에 저장해 줘.</pre>
   </div>
 </section>
 
@@ -469,7 +488,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 
   <h3>세 가지 방식</h3>
   <div class="blk"><div class="tm"><b>채팅</b>MESSAGE</div><div><h4>채팅 알림</h4><p>정한 시각에 채팅방으로 알려 줍니다. 앱을 열면 그대로 남아 있어 놓쳐도 다시 볼 수 있어요.</p></div></div>
-  <div class="blk"><div class="tm"><b>전화</b>CALL</div><div><h4>전화 알람</h4><p>내 폰으로 걸려오는 예약 전화 알람은 이번 공식 자료 대조에서 확인하지 못했습니다. 앱에서 지원 여부를 먼저 확인하고, 중요한 일정은 기본 알람을 함께 사용하세요.</p></div></div>
+  <div class="blk"><div class="tm"><b>전화</b>CALL</div><div><h4>전화 알람</h4><p>정한 시각에 <b>내 폰으로 전화가 와서</b> 말해 줍니다. 걸려온 통화는 <span class="path"><b>메뉴</b><i>›</i><b>추가 대화</b></span> 에 기록으로 남아요.</p></div></div>
   <div class="blk"><div class="tm"><b>반복</b>DAILY</div><div><h4>반복 브리핑</h4><p>매일 아침 날씨+일정처럼 반복되는 알림. 한 번 걸어 두면 계속 돌아갑니다.</p></div></div>
 
   <h3>확인 · 수정 · 취소하는 곳</h3>
@@ -492,9 +511,9 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 비나 눈이 오면 우산을 챙기라고 한 줄 덧붙이고, 오늘 마감인 일이 있으면 맨 위에 표시해 줘.</pre>
   </div>
   <div class="prompt">
-    <div class="bar"><span>일회성 알림 예약<small>07 · 알림</small></span><button type="button" class="copy">복사</button></div>
-    <pre><mark class="fill">[2026년 11월 20일]</mark> <mark class="fill">[08시 40분]</mark>(한국 시간)에 “연수장 이동 10분 전” 알림을 예약해 줘.
-지원되는 알림 방식과 예약된 정확한 날짜·시간을 확인해 줘.</pre>
+    <div class="bar"><span>전화로 알람 받기<small>07 · 전화</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[11월 20일]</mark> <mark class="fill">[08시 40분]</mark>에 내 폰으로 전화해서 “연수장 이동 10분 전”이라고 알려 줘.
+전화가 안 되면 같은 내용을 채팅으로 보내 줘.</pre>
   </div>
 </section>
 
@@ -506,7 +525,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 
   <h3>말로 만들 수 있는 것</h3>
   <div class="cards">
-    <div class="card pk"><div class="ico">📄</div><b>PDF 문서</b><p>활동지, 가정통신문, 보고서 초안을 요청할 수 있어요. HWPX 생성은 공식 도움말에서 확인되지 않아 워드·PDF로 실습합니다.</p></div>
+    <div class="card pk"><div class="ico">📄</div><b>한글 .hwpx</b><p>활동지, 가정통신문, 보고서 서식. 표·음영까지 요청할 수 있어요.</p></div>
     <div class="card sk"><div class="ico">📝</div><b>워드 .docx</b><p>계획서, 회의 자료, 학부모 안내문 초안.</p></div>
     <div class="card mt"><div class="ico">📊</div><b>엑셀 .xlsx</b><p>명단, 점검표, 예산표. 인쇄 한 장에 맞추기까지.</p></div>
     <div class="card bt"><div class="ico">🖼️</div><b>HTML · 이미지</b><p>카드뉴스, 안내 이미지, 간단한 표 이미지.</p></div>
@@ -517,14 +536,11 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <li><b>누구에게 · 무엇에 쓰는지</b> — “고1 진로 수업 50분용”</li>
     <li><b>분량</b> — A4 2쪽, 문항 5개, 표 3칸</li>
     <li><b>형식</b> — A4 세로, 여백 20mm, 본문 10pt</li>
-    <li><b>저장 형식</b> — 워드(.docx) / 엑셀(.xlsx) / PDF</li>
+    <li><b>저장 형식</b> — 한글(.hwpx) / 엑셀(.xlsx) / PDF</li>
   </ol>
 
   <h3>다시 찾는 곳 — 보관함</h3>
   <p><span class="path"><b>보관함</b> 탭<i>›</i><b>아티팩트</b>(문서·HTML) / <b>미디어</b>(사진·영상)</span> — 날짜별로 묶여 있습니다. 오른쪽 아래 <b>＋</b> 버튼을 누르면 “새로 만들어 달라”는 요청 창이 열려요. 대화에서 지나간 파일은 <span class="path"><b>메뉴</b><i>›</i><b>검색</b></span> 으로도 찾습니다.</p>
-
-  <h3>추가 대화 — 넣어두기 · 꺼내기</h3>
-  <p><span class="path"><b>메뉴</b><i>›</i><b>추가 대화</b></span> 에는 <b>넣어두기 / 꺼내기</b> 기능이 있습니다. 당장 안 볼 대화는 <b>넣어두기</b>로 목록에서 치워 두고, 다시 필요할 때 <b>꺼내기</b>로 불러오세요. 지난 통화·예약 작업 기록도 여기서 찾습니다.</p>
 
   <div class="box butter">
     <b class="t">폰에서 한글 파일이 바로 안 열릴 때</b>
@@ -532,15 +548,15 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   </div>
 
   <div class="prompt">
-    <div class="bar"><span>수업 활동지(.docx)<small>08 · 문서</small></span><button type="button" class="copy">복사</button></div>
+    <div class="bar"><span>수업 활동지(.hwpx)<small>08 · 문서</small></span><button type="button" class="copy">복사</button></div>
     <pre><mark class="fill">[고등학교 1학년]</mark> <mark class="fill">[진로]</mark> 수업 50분용 활동지를 만들어 줘.
 주제는 “<mark class="fill">[나의 흥미 유형 찾기]</mark>”, A4 세로 2쪽, 앞쪽은 빈칸 채우기 5문항, 뒤쪽은 모둠 토의 기록표(3칸)로 구성해 줘.
-워드(.docx)로 주고, 폰에서도 바로 보이게 PDF와 미리보기 이미지도 같이 만들어 줘.</pre>
+한글(.hwpx)로 주고, 폰에서도 바로 보이게 PDF와 미리보기 이미지도 같이 만들어 줘.</pre>
   </div>
   <div class="prompt">
     <div class="bar"><span>학급 점검표(.xlsx)<small>08 · 명단</small></span><button type="button" class="copy">복사</button></div>
-    <pre>실제 명단을 입력하지 않고 <mark class="fill">[진로활동]</mark>에 사용할 빈 점검표를 엑셀(.xlsx)로 만들어 줘.
-열은 번호·제출 여부·메모로 해 줘. 실제 학생 정보는 넣지 마.
+    <pre>아래 명단으로 <mark class="fill">[1학년 3반]</mark> <mark class="fill">[진로활동]</mark> 점검표를 엑셀(.xlsx)로 만들어 줘.
+열은 번호·가명·제출 여부·메모로 하고, 이름은 <mark class="fill">[학생 1]</mark>부터 순서대로 넣어 줘. 실제 이름은 넣지 마.
 인쇄하면 A4 한 장에 들어오게 해 줘.</pre>
   </div>
 </section>
@@ -556,7 +572,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <h3>연결하면 자동으로 해 주는 일</h3>
   <div class="blk"><div class="tm"><b>캘린더</b>CAL</div><div><h4>일정 · 브리핑 · 마감</h4><p>오늘·이번 주 일정을 읽어 브리핑하고, 빈 시간을 확인하고, 마감이 있는 일을 알려 줍니다.</p></div></div>
   <div class="blk"><div class="tm"><b>메일</b>MAIL</div><div><h4>안 읽은 메일 · 답장 초안</h4><p>중요한 메일을 골라 주고, 답장 초안을 만들어 줍니다. 보낼지는 내가 결정해요.</p></div></div>
-  <div class="blk"><div class="tm"><b>연락처</b>BOOK</div><div><h4>사람별 기억 · 피클 쓰는 사람 찾기</h4><p>연락처에서 피클을 쓰는 사람을 찾아 주고, 사람별로 맥락을 기억합니다.</p></div></div>
+  <div class="blk"><div class="tm"><b>연락처</b>BOOK</div><div><h4>사람별 기억 · 친구 찾기</h4><p>연락처에서 피클을 쓰는 사람을 찾아 친구로 제안하고, 사람별로 맥락을 기억합니다.</p></div></div>
   <div class="blk"><div class="tm"><b>기기</b>DEVICE</div><div><h4>위치 · 폰 캘린더 · 연락처</h4><p>지금 있는 곳 기준 길찾기·날씨, 폰에 저장된 일정과 연락처.</p></div></div>
 
   <div class="box">
@@ -587,28 +603,28 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 
 <!-- ═══════════ 10 ═══════════ -->
 <section id="s10" hidden>
-  <h2><span class="no">⑤</span>연락처 &amp; 피클끼리 전언</h2>
+  <h2><span class="no">⑤</span>피클 친구 &amp; 피클끼리 전언</h2>
   <p class="meta">기능 5 / 7 · 사람끼리 채팅창은 없습니다</p>
-  <p class="lead">피클에는 <b>사람과 사람이 대화하는 채팅창이 없어요</b>. 상대를 <b>연락처</b>에 저장하면 <b>내 피클과 상대 피클이</b> 바로 이야기합니다. 그래서 “톡 보내기”가 아니라 <b>“○○ 선생님 피클에 전해 줘”</b>가 됩니다.</p>
+  <p class="lead">피클에는 <b>사람과 사람이 대화하는 채팅창이 없어요</b>. 친구가 되면 <b>내 피클과 친구 피클이</b> 이야기합니다. 그래서 “톡 보내기”가 아니라 <b>“○○ 선생님 피클에 전해 줘”</b>가 됩니다.</p>
 
-  <h3>연락처에 저장하기</h3>
+  <h3>친구 추가</h3>
   <ol class="steps">
-    <li><span class="path"><b>메뉴</b><i>›</i><b>연락처</b></span> 로 들어갑니다. 처음 한 번은 폰 <b>연락처 연결</b>을 물어요 — 연결하면 피클을 쓰는 동료를 찾아 줍니다.</li>
+    <li><span class="path"><b>메뉴</b><i>›</i><b>친구</b></span> 로 들어갑니다. 처음 한 번은 <b>연락처 연결</b>을 물어요 — 연결하면 피클을 쓰는 동료를 찾아 줍니다.</li>
     <li>오른쪽 위 <b>추가</b> 버튼에서 <b>전화번호·피클 ID로 검색</b>, <b>연락처에서 찾기</b>, <b>내 QR 보여 주기 / 다른 사람의 QR 스캔하기</b> 중 하나를 고릅니다.</li>
-    <li><b>전화번호·피클 ID·QR</b> 중 하나로 상대를 저장하면 끝. 상대 피클과 <b>바로</b> 대화할 수 있습니다.</li>
-    <li>아직 피클을 안 쓰는 동료에게는 <b>초대 링크</b>를 보냅니다. 카카오톡·인스타그램 DM·메시지·스레드로 바로 공유할 수 있어요.</li>
+    <li>초대는 <b>초대 링크</b>로 보냅니다. 카카오톡·인스타그램 DM·메시지·스레드로 바로 공유할 수 있어요.</li>
+    <li>상대가 <b>수락</b>하면 친구 완료. 친구 상세에서 함께한 기간과 두 피클의 대화를 볼 수 있습니다.</li>
   </ol>
 
-  <div class="box mint">
-    <b class="t">이제 친구 요청 · 수락 단계가 없어요</b>
-    <p>예전에는 친구 요청을 보내고 상대가 수락해야 했지만, 지금은 <b>연락처에 저장하는 순간</b> 상대 피클과 대화할 수 있습니다. 대신 상대 피클이 내게서 무엇을 들을 수 있는지는 <b>04 정보 공개 범위</b>의 관계 단계로 정해요.</p>
+  <div class="box warn">
+    <b class="t">초대 링크로 가입했다고 자동으로 친구가 되지는 않아요</b>
+    <p>가입만으로는 연결되지 않습니다. <b>한쪽이 친구 요청을 보내고 상대가 수락</b>해야 친구가 됩니다. “링크 보냈는데 안 된다”는 대부분 이 단계예요.</p>
   </div>
 
   <h3>전언 보내기</h3>
   <ul class="plain">
     <li>채팅창에 그냥 말합니다 — “<b>○○ 선생님 피클에 내일 9시 50분 도착한다고 전해 줘</b>”.</li>
-    <li>또는 <span class="path"><b>메뉴</b><i>›</i><b>연락처</b><i>›</i>상대 이름<i>›</i><b>{이름}에게 부탁하기</b></span></li>
-    <li>답이 오면 채팅으로 알려 주고(02의 알림), 연락처 상세에서 두 피클이 나눈 대화를 다시 볼 수 있어요.</li>
+    <li>또는 <span class="path"><b>메뉴</b><i>›</i><b>친구</b><i>›</i>친구 이름<i>›</i><b>{이름}에게 부탁하기</b></span></li>
+    <li>답이 오면 채팅으로 알려 주고(02의 알림), 친구 상세에서 두 피클이 나눈 대화를 다시 볼 수 있어요.</li>
   </ul>
 
   <div class="box mint">
@@ -617,7 +633,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   </div>
 
   <div class="prompt">
-    <div class="bar"><span>동료 피클에 전언<small>10 · 연락처</small></span><button type="button" class="copy">복사</button></div>
+    <div class="bar"><span>동료 피클에 전언<small>10 · 친구</small></span><button type="button" class="copy">복사</button></div>
     <pre><mark class="fill">[옆자리 ○○ 선생님]</mark> 피클에게 전해 줘:
 “<mark class="fill">[11월 20일]</mark> 연수 <mark class="fill">[9시 50분]</mark>까지 도착, 점심은 근처 식당 예약했으니 <mark class="fill">[12시]</mark>에 로비에서 만나요.”
 답이 오면 알려 주고, 아직 읽지 않았으면 내일 아침에 다시 알려 줘.</pre>
@@ -673,8 +689,8 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
       <tr><td><b>전체 초기화 티켓</b></td><td>오늘 사용량을 <b>0%로</b> 되돌립니다.</td></tr>
       <tr><td><b>절반 초기화 티켓</b></td><td>오늘 사용량을 <b>50%만큼</b> 낮춥니다.</td></tr>
       <tr><td><b>사용 / 구매하기</b></td><td>보유한 티켓은 <b>사용</b>으로 바로 쓰고, 없으면 <b>구매하기</b>에서 종류별 묶음을 살 수 있어요(가격은 앱 화면에 표시).</td></tr>
-      <tr><td><b>티켓 추가 획득</b></td><td>초대·이벤트 보상 조건은 앱의 현재 안내에서 확인하세요. SNS 후기 보상은 이번 공식 자료 대조에서 확인하지 못했습니다.</td></tr>
-      <tr><td><b>자동 사용 설정</b></td><td>자동 사용·사용 순서 메뉴의 지원 여부는 앱에서 확인하세요. 켜기 전 실제 차감 조건을 읽어 보세요.</td></tr>
+      <tr><td><b>초기화 티켓 획득하기</b></td><td><b>친구 초대</b>(친구가 내 초대 링크로 가입을 마치면 양쪽 모두 지급), <b>SNS에 피클 후기 올리기</b>(링크를 제출하면 ‘검토 중’, 확인되면 ‘획득 완료’).</td></tr>
+      <tr><td><b>자동 사용 설정</b></td><td>켜 두면 한도에 닿을 때 보유 티켓이 알아서 쓰입니다. <b>사용 순서</b>는 ‘절반 우선 / 전체 우선’ 중에 고릅니다.</td></tr>
       <tr><td><b>티켓 획득 이력</b></td><td>티켓이 어디서 언제 들어왔는지.</td></tr>
     </table>
   </div>
@@ -690,12 +706,12 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 
   <div class="box mint">
     <b class="t">티켓은 아껴 두기도 합니다</b>
-    <p>공식 안내에 따르면 티켓에는 유효기간이 없습니다. 단, 환불한 구매의 미사용 티켓은 사라집니다. 사용량이 0이면 티켓을 사용할 수 없습니다. <b>한국 계정은 구독 유료 플랜을 판매하지 않지만 티켓은 유료 구매할 수 있습니다.</b> 사용량은 한국 시간 매일 새벽 4시에 초기화됩니다.</p>
+    <p>티켓에는 유효기간이 없어서 안 써도 사라지지 않아요. 반대로 <b>아주 조금 쓴 상태</b>에서는 티켓으로 돌려받을 게 거의 없어서, 앱이 티켓을 쓰지 않고 안내만 합니다. 또 <b>유료 플랜은 판매하지 않습니다</b> — 한도는 매일 새벽 4시에 다시 채워집니다.</p>
   </div>
 
   <div class="prompt">
     <div class="bar"><span>수업 시연 전 점검<small>12 · 사용량</small></span><button type="button" class="copy">복사</button></div>
-    <pre>오늘 내 사용량이 몇 %인지, 남은 한도로 <mark class="fill">[활동지 2개]</mark>와 <mark class="fill">[빈 점검표 1개]</mark>를 만들 수 있을지 알려 줘.
+    <pre>오늘 내 사용량이 몇 %인지, 남은 한도로 <mark class="fill">[활동지 2개]</mark>와 <mark class="fill">[명단 1개]</mark>를 만들 수 있을지 알려 줘.
 부족하면 어떤 것을 먼저 하는 게 좋을지 순서를 정해 줘.</pre>
   </div>
 </section>
@@ -713,8 +729,8 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
       <tr><td>답을 안 해 준다 · 입력창이 꺼졌다</td><td><b>사용량 한도</b> 확인 → ‘이어서 사용하기’ (12)</td></tr>
       <tr><td>예약한 작업이 안 돌았다</td><td>프로필 → <b>예약한 작업</b>의 일시중지 여부 + 그날 사용량 (07)</td></tr>
       <tr><td>파일이 안 열린다</td><td>PDF·이미지도 함께 요청, 보관함에서 다시 받기 (08)</td></tr>
-      <tr><td>상대 피클과 대화가 안 된다</td><td>상대를 <b>연락처</b>에 전화번호·피클 ID·QR로 저장했는지 (10)</td></tr>
-      <tr><td>전언이 안 전해졌다</td><td>04 공개 범위가 막고 있지 않은지, 상대가 연락처에 저장돼 있는지 (10)</td></tr>
+      <tr><td>친구가 안 맺어진다</td><td>초대 링크 가입만으로는 친구 아님 → <b>친구 요청 수락</b> 필요 (10)</td></tr>
+      <tr><td>전언이 안 전해졌다</td><td>04 공개 범위가 막고 있지 않은지, 상대가 친구인지 (10)</td></tr>
       <tr><td>개인정보가 걱정된다</td><td><b>정보 공개 범위</b>와 <b>피클 개선에 함께하기</b>는 다른 스위치 (04)</td></tr>
     </table>
   </div>
@@ -722,11 +738,11 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <h3>자주 막히는 곳</h3>
   <details class="tg"><summary>‘존댓말로 해줘’를 눌렀는데 말투가 그대로예요</summary><div class="in"><p>그 화면의 예시 대화만 바뀐 상태입니다. 바로 아래 <b>‘존댓말로 해줘 적용하기’</b>(또는 ‘편하게 해줘 적용하기’) 버튼을 누르면 요청이 피클에게 전달되고 채팅창이 열립니다.</p></div></details>
   <details class="tg"><summary>모습을 골랐는데 다음에 보니 원래대로 돌아와 있어요</summary><div class="in"><p><b>모습 변경하기</b>에서 고른 뒤 오른쪽 위 <b>저장 캡슐</b>을 눌러야 합니다. 그냥 뒤로 나가면 그 선택은 버려져요. 3D 생명체는 아이폰에서만 보이고, 계정당 한 번 뽑을 수 있습니다.</p></div></details>
-  <details class="tg"><summary>PC에서 피클을 쓰고 싶어요</summary><div class="in"><p>이 연수는 <b>아이폰·안드로이드 앱</b> 기준입니다. 앱스토어에는 M1 이상·macOS 14 이상 Mac 호환이 표시되어 있습니다. Windows·웹 지원 여부는 공식 안내에서 확인하세요.</p></div></details>
+  <details class="tg"><summary>PC에서 피클을 쓰고 싶어요</summary><div class="in"><p>피클은 <b>아이폰·안드로이드 앱</b>으로만 쓸 수 있고 웹·데스크톱 버전이 없습니다. 노트북에서는 화면을 보며 폰으로 지시하는 방식이 가장 편해요.</p></div></details>
   <details class="tg"><summary>알림이 하나도 안 와요</summary><div class="in"><p>① <b>나의 피클 → 알림 설정</b>의 전체 스위치가 켜져 있는지 ② 폰 설정에서 피클 알림이 허용되어 있는지 확인하세요. 놓친 내용은 채팅방에 그대로 남아 있습니다.</p></div></details>
   <details class="tg"><summary>예약한 작업이 오늘만 안 돌았어요</summary><div class="in"><p>그날 <b>사용량 한도</b>를 다 썼다면 그 회차를 건너뜁니다. <b>예약한 작업</b> 화면에서 일시중지 상태인지도 함께 확인해 주세요. 중요한 알람은 폰 기본 알람도 같이 걸어 두면 안전합니다.</p></div></details>
-  <details class="tg"><summary>연락처에 저장했는데 대화가 안 돼요</summary><div class="in"><p>상대의 <b>피클 ID</b>나 전화번호가 맞는지, 상대가 피클에 가입했는지 확인하세요. 아직 안 썼다면 <b>초대 링크</b>를 보내고, 가입 후 <b>메뉴 → 연락처</b>에 다시 저장해 보세요. QR로 저장하면 가장 정확합니다.</p></div></details>
-  <details class="tg"><summary>지난 대화가 사라졌어요</summary><div class="in"><p>피클에는 대화 목록이 없고 <b>채팅방 하나</b>입니다. 지난 내용은 <b>메뉴 → 검색</b>으로 찾고, <b>추가 대화</b>에서 넣어둔 대화는 <b>꺼내기</b>로 다시 불러옵니다. 주고받은 파일·사진은 <b>보관함</b>에 날짜별로 남아 있어요.</p></div></details>
+  <details class="tg"><summary>친구 추가가 안 돼요</summary><div class="in"><p>상대의 <b>피클 ID</b>나 전화번호가 맞는지 확인하고, 초대 링크로 가입한 경우에는 <b>친구 요청을 보내고 상대가 수락</b>해야 합니다. 메뉴 → 친구에서 받은 요청 카드가 있는지도 봐 주세요.</p></div></details>
+  <details class="tg"><summary>지난 대화가 사라졌어요</summary><div class="in"><p>피클에는 대화 목록이 없고 <b>채팅방 하나</b>입니다. 지난 내용은 <b>메뉴 → 검색</b>으로 찾고, 주고받은 파일·사진은 <b>보관함</b>에 날짜별로 남아 있어요.</p></div></details>
   <details class="tg"><summary>학생 정보가 새어 나갈까 걱정돼요</summary><div class="in"><p>사람에게 말하는 범위는 <b>정보 공개 범위 설정</b>으로 조절합니다. 다만 그 화면은 AI 처리나 운영진의 기록 열람을 끄는 스위치가 아니고, 그 둘은 ‘피클 개선에 함께하기’ 설정과 개인정보 처리방침에서 다뤄요. 애초에 <b>학생 실명·고유식별정보를 넣지 않는 것</b>이 가장 확실한 보호입니다(05).</p></div></details>
   <details class="tg"><summary>폰을 바꿨는데 기억이 그대로일까요</summary><div class="in"><p>같은 계정으로 로그인하면 대화·기억이 이어집니다. 다만 <b>연결된 앱·저장한 로그인</b>이 새 기기에서 그대로 열리는지 <b>나의 피클 → 연결된 앱 및 서비스</b>에서 한 번 확인해 주세요.</p></div></details>
   <details class="tg"><summary>로그아웃은 어디서 하나요</summary><div class="in"><p><b>나의 피클 → 내 계정</b> 맨 아래 <b>로그아웃</b>. 계정 자체를 지우려면 그 아래 <b>계정 삭제하기</b>입니다.</p></div></details>
@@ -735,7 +751,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <h3>바로 쓰는 프롬프트 4개</h3>
   <div class="prompt">
     <div class="bar"><span>교무 잡무 한 번에<small>문서</small></span><button type="button" class="copy">복사</button></div>
-    <pre>다음 세 가지를 한 번에 만들어 줘. ① <mark class="fill">[학부모 안내문]</mark> 초안(A4 한 쪽 분량, 정중한 문어체) ② 그 내용을 정리한 <mark class="fill">[3]</mark>칸 표 ③ 안내문에 넣을 제목 후보 3개.
+    <pre>다음 세 가지를 한 번에 만들어 줘. ① <mark class="fill">[학부모 안내문]</mark> 초안(반나절 분량, 정중한 문어체) ② 그 내용을 정리한 <mark class="fill">[3]</mark>칸 표 ③ 안내문에 넣을 제목 후보 3개.
 모두 A4 세로 기준으로 하고, 학생 이름은 빈칸으로 둬. 워드(.docx)와 PDF로 같이 줘.</pre>
   </div>
   <div class="prompt">
@@ -754,7 +770,205 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 각 항목에 어디에 저장해 뒀는지(보관함 파일 이름)도 같이 적어 줘.</pre>
   </div>
 
-  <div class="box mint"><b class="t">공식 안내 · 2026-11-16 확인</b><p><a href="https://pickle.com/ko">피클 공식 사이트</a> · <a href="https://pickle.com/help/chat/archive">문서·보관함</a> · <a href="https://pickle.com/help/tasks/delegate">작업 맡기기</a> · <a href="https://pickle.com/help/credits/usage-credits">사용량</a> · <a href="https://pickle.com/help/credits/reset-tickets">티켓</a> · <a href="https://pickle.com/help/credits/plans">플랜</a> · <a href="https://pickle.com/help/privacy/who-can-see">열람 범위</a> · <a href="https://pickle.com/help/connect/save-card">결제정보</a> · <a href="https://pickle.com/help/world/start">3D 월드</a></p><p>이 안내 HTML은 마지막으로 본 단계와 글자 크기만 이 브라우저에 저장합니다. 서버로 보내지 않으며, 공용 기기에서는 다음 사용자가 설정을 이어받을 수 있습니다.</p></div><footer>
+  <footer>
+    © 교원 연수용 · 피클 활용 가이드 · 이 자료는 HTML 파일 하나로 만들어졌습니다<br>
+    화면 이름은 피클 앱의 한국어 표기를 따랐고, 앱 기능은 안내 시점의 화면을 기준으로 정리했습니다.
+  </footer>
+</section>
+
+<!-- ═══════════ P1 ═══════════ -->
+<section id="s14" hidden>
+  <h2><span class="no">P1</span>공통 첫 실습 · 맛집 &amp; 여행 <span class="tm">5분 · 다 같이</span></h2>
+  <p class="meta">누구나 바로 해 볼 수 있는 가벼운 생활 비서 실습</p>
+  <p class="lead">처음엔 어려운 공문보다 <b>오늘 당장 쓸 수 있는 사소한 부탁</b>이 제일 재밌어요. 아래 프롬프트 중 하나를 복사해 피클에게 바로 보내 보세요.</p>
+
+  <h3>① 내 주변 맛집 찾기 &amp; 예약 부탁하기</h3>
+  <div class="prompt">
+    <div class="bar"><span>점심·저녁 맛집 추천 + 영업 확인<small>공통 · 쉬움</small></span><button type="button" class="copy">복사</button></div>
+    <pre>지금 <mark class="fill">[학교/우리 동네 이름]</mark> 근처에서 오늘 <mark class="fill">[저녁]</mark> 먹기 좋은 곳 3군데만 찾아 줘.
+지금 영업 중인지, 주차는 되는지, 대표 메뉴 가격대까지 같이 보고 내가 고르면 전화 예약까지 부탁해도 되지?</pre>
+  </div>
+
+  <h3>② 주말 나들이 · 여행 계획 세우기</h3>
+  <div class="prompt">
+    <div class="bar"><span>1박 2일 일정 + 날씨 + 숙소 비교<small>공통 · 중간</small></span><button type="button" class="copy">복사</button></div>
+    <pre>이번 주말에 <mark class="fill">[경주/부산]</mark> 1박 2일 가볍게 다녀올 일정 짜 줘. <mark class="fill">[우리 지역]</mark>에서 출발하는 차편이랑 역 근처 숙소 2곳 비교해서 표로 보여 주고, 주말 날씨에 비 오는지도 같이 확인해 줘.</pre>
+  </div>
+
+  <h3>③ 비행기표 · 휴가 항공권 알아보기</h3>
+  <div class="prompt">
+    <div class="bar"><span>왕복 항공권 시세·시간대 비교<small>공통 · 중간</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[겨울방학 1월 중순]</mark>에 <mark class="fill">[제주도/도쿄]</mark> 3박 4일 왕복 항공권 알아봐 줘.
+<mark class="fill">[김해공항/인천공항]</mark> 출발 기준으로 시간대 괜찮은 저가항공이랑 대한항공 가격 차이만 먼저 표로 비교해 줘.</pre>
+  </div>
+
+  <div class="box mint">
+    <b class="t">실습 팁 · 답이 마음에 안 들면 이렇게 이어 말하세요</b>
+    <p>“조금 더 조용한 곳으로 바꿔 줘”, “예산은 1인당 2만 원 이하로 다시 찾아 줘”처럼 <b>사람 비서에게 말 걸듯 한 줄만 덧붙이면</b> 앞 내용을 기억한 채로 바로 고쳐 줍니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════ P2 ═══════════ -->
+<section id="s15" hidden>
+  <h2><span class="no">P2</span>수업 · 교무 실무 실습 <span class="tm">교사 맞춤</span></h2>
+  <p class="meta">수업 아이디어부터 가정통신문·안내문 요약까지</p>
+  <p class="lead">교사 업무에서 가장 시간이 많이 드는 <b>수업 활동 아이디어, 안내문 초안, 문서 핵심 뽑기</b>를 시켜 보세요. 학생 실명·주민번호는 넣지 않고 시킵니다.</p>
+
+  <h3>① 수업 자료 · 활동 아이디어 찾기</h3>
+  <div class="prompt">
+    <div class="bar"><span>교과·차시 맞춤 모둠 활동 3안<small>수업</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[고등학교 1학년 영어/진로]</mark> 수업 시간에 쓸 수 있는 <mark class="fill">[20분짜리 모둠 활동]</mark> 아이디어 3가지만 추천해 줘.
+별도 준비물 거의 없이 교실에서 바로 할 수 있는 걸로, 진행 순서랑 학생들에게 던질 질문까지 짧게 정리해 줘.</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="bar"><span>수업 도입 사례 + 토의 질문 만들기<small>수업</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[인공지능 윤리와 저작권]</mark> 주제로 <mark class="fill">[고등학생]</mark> 눈높이에 맞는 수업 도입용 실제 사례 2가지랑, 학생들이 조별로 토의할 질문 3개를 만들어 줘.</pre>
+  </div>
+
+  <h3>② 가정통신문 · 학부모 문자 · 공문 요약</h3>
+  <div class="prompt">
+    <div class="bar"><span>가정통신문 + 학부모 문자 한 번에<small>교무</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[다음 주 금요일 진로 체험학습]</mark> 안내 가정통신문 초안을 써 줘. 일시·장소·준비물·회신 마감일만 한눈에 들어오게 정리하고,
+학부모님께 보낼 짧은 문자 버전 2줄도 같이 만들어 줘. (학생 이름은 빈칸으로 둬)</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="bar"><span>안내문·캡처에서 마감일만 뽑기<small>사진 첨부</small></span><button type="button" class="copy">복사</button></div>
+    <pre>방금 올린 이 안내문(사진)에서 내가 꼭 챙겨야 할 신청 마감일, 대상, 제출 서류만 3줄로 뽑아 주고, 마감 하루 전에 나한테 알림도 걸어 줘.</pre>
+  </div>
+</section>
+
+<!-- ═══════════ P3 ═══════════ -->
+<section id="s16" hidden>
+  <h2><span class="no">P3</span>상황별 선택 실습 <span class="tm">해당되는 분만 골라서</span></h2>
+  <p class="meta">내 폰과 상황에 맞는 항목 1~2개만 골라 해 보세요</p>
+  <p class="lead">쇼핑몰 후기처럼 <b>쓸 거리가 있는 선생님도 있고 없는 선생님도 있습니다.</b> 지금 내 상황에서 가장 귀찮은 일 하나를 골라 보세요.</p>
+
+  <h3>선택 A · 쇼핑몰 구매평 · 적립금 챙기기</h3>
+  <div class="prompt">
+    <div class="bar"><span>안 쓴 구매평 찾아서 적립금 받기<small>후기 쓸 게 있는 분</small></span><button type="button" class="copy">복사</button></div>
+    <pre>내가 <mark class="fill">[마켓컬리/쿠팡]</mark>에서 최근에 주문한 것 중에 아직 구매평 안 쓴 거 있는지 확인하고, 적립금 받을 수 있게 짧은 후기 작성까지 도와줄래?</pre>
+  </div>
+  <div class="box">
+    <b class="t">로그인 카드가 뜨면 당황하지 마세요</b>
+    <p>피클이 처음 사이트에 들어갈 때는 <b>보안 로그인 카드</b>를 띄워 줍니다. 비밀번호는 피클에게 채팅으로 보이지 않고 금고(Vault)에 안전하게 저장돼요.</p>
+  </div>
+
+  <h3>선택 B · 생활 루틴 · 잊기 쉬운 일 알림 걸기</h3>
+  <div class="prompt">
+    <div class="bar"><span>반복 알림 예약하기<small>누구나 가능</small></span><button type="button" class="copy">복사</button></div>
+    <pre>내가 자꾸 까먹는 <mark class="fill">[비타민 챙겨 먹기 / 물 마시기]</mark>를 평일 <mark class="fill">[오후 4시]</mark>마다 다정하게 알려 주는 예약 알림 걸어 줘.</pre>
+  </div>
+
+  <h3>선택 C · 택배 배송 추적 걸기</h3>
+  <div class="prompt">
+    <div class="bar"><span>송장번호로 도착 알림 받기<small>주문한 택배가 있는 분</small></span><button type="button" class="copy">복사</button></div>
+    <pre>내가 시킨 택배(<mark class="fill">[CJ대한통운]</mark>, 송장번호 <mark class="fill">[1234-5678-9012]</mark>) 배송 추적 걸어 두고, 오늘 도착하거나 배송 문제가 생기면 바로 알려 줘.</pre>
+  </div>
+
+  <h3>선택 D · 미뤄둔 구독 · 취소/해지 알아보기</h3>
+  <div class="prompt">
+    <div class="bar"><span>안 쓰는 구독 정리 도와달라고 하기<small>구독 정리할 분</small></span><button type="button" class="copy">복사</button></div>
+    <pre>내가 <mark class="fill">[넷플릭스/어학 앱]</mark> 구독을 해지하려는데 매번 화면 찾기가 귀찮아. 해지 경로 알려 주고, 로그인만 해 주면 네가 대신 취소 단계까지 가 줄 수 있어?</pre>
+  </div>
+</section>
+
+<!-- ═══════════ P4 ═══════════ -->
+<section id="s17" hidden>
+  <h2><span class="no">P4</span>나만의 설정 &amp; 외부 연결 <span class="tm">내 비서 길들이기</span></h2>
+  <p class="meta">말투·이름 맞추기, 구글 캘린더·메일 연결, 피클 친구 맺기</p>
+  <p class="lead">피클은 <b>내 설정과 연결이 붙을수록</b> 매번 설명하지 않아도 알아서 챙기는 진짜 비서가 됩니다.</p>
+
+  <h3>① 이름 · 말투 · 아침 브리핑 맞추기</h3>
+  <p class="pathline"><span class="path"><b>채팅 위 캐릭터 누르기</b><i>→</i><b>모습·이름 옆 편집</b><i>→</i><b>이름 / 말투 변경하기</b></span></p>
+  <div class="box warn">
+    <b class="t">말투는 반드시 ‘적용하기’ 버튼까지!</b>
+    <p>‘존댓말로 해줘’ 또는 ‘편하게 해줘’를 누른 뒤, 아래쪽 <b>적용하기 버튼</b>을 눌러야 실제로 말투가 바뀝니다.</p>
+  </div>
+  <div class="prompt">
+    <div class="bar"><span>나만의 호칭 · 아침 브리핑 예약<small>설정</small></span><button type="button" class="copy">복사</button></div>
+    <pre>앞으로 나한테 <mark class="fill">[친한 동료처럼 다정하게 / 반말로]</mark> 말해도 돼.
+그리고 매일 아침 <mark class="fill">[7시 30분]</mark>에 <mark class="fill">[우리 지역]</mark> 오늘 날씨랑 우산 챙길지 짧게 브리핑해 줘.</pre>
+  </div>
+
+  <h3>② 연결이 필요한 것 vs 안 해도 되는 것</h3>
+  <p class="pathline"><span class="path"><b>나의 피클</b><i>→</i><b>{이름}에 연결된 앱 및 서비스</b></span></p>
+  <div class="tbl">
+    <table>
+      <tr><th>구분</th><th>해당하는 일</th><th>설정 방법</th></tr>
+      <tr><td><b>연결 안 해도 바로 됨</b></td><td>맛집·여행·수업 아이디어·가정통신문·HTML 제작·날씨·택배 송장 조회</td><td>아무것도 연결하지 않고 채팅창에 말만 걸면 바로 됩니다.</td></tr>
+      <tr><td><b>연결이 필요한 앱</b></td><td>구글 캘린더·메일·드라이브, 네이버 메일, 노션, 슬랙, 깃허브, 폰 연락처·위치</td><td><b>나의 피클 → {이름}에 연결된 앱 및 서비스</b>에서 필요한 것만 골라 켜세요.</td></tr>
+      <tr><td><b>쇼핑·예약 사이트</b><br>(컬리·쿠팡 등)</td><td>구매평·주문·예약 (연동 목록에 따로 없음)</td><td>필요할 때 피클이 <b>보안 로그인 카드</b>를 띄워 줍니다. 저장된 로그인은 <b>연결된 앱 및 서비스 → 해당 사이트 상세</b>에서 관리·삭제해요.</td></tr>
+    </table>
+  </div>
+  <div class="prompt">
+    <div class="bar"><span>채팅에서 바로 연결 카드 띄우기<small>연결</small></span><button type="button" class="copy">복사</button></div>
+    <pre>내 구글 캘린더 연결하고 싶어! 연결 버튼 띄워 주고, 연결되면 이번 주 내 일정 중에서 제일 바쁜 날이 언제인지 알려 줘.</pre>
+  </div>
+
+  <h3>③ 사람마다 공유 범위 · 비밀 얘기 따로 정하기</h3>
+  <p class="pathline"><span class="path"><b>나의 피클</b><i>→</i><b>정보 공개 범위 설정</b></span> &nbsp; <span class="path"><b>메뉴(≡)</b><i>→</i><b>연락처</b><i>→</i><b>사람 선택</b></span></p>
+  <ol class="steps">
+    <li><b>관계 4단계 나누기</b> — <b>정보 공개 범위 설정</b>에서 <b>전부 공유하는 사이 · 친한 사이 · 알고 지내는 사이 · 처음 보는 사이</b>마다 어디까지 말할지 정합니다.</li>
+    <li><b>사람 한 명씩 따로 조절하기</b> — <b>메뉴(≡) → 연락처</b>에서 특정 선생님을 눌러 <b>정보 공개 범위</b>를 따로 바꾸고, <b>{이름}에게 별도의 당부 사항</b>에 “이분에게는 학교 업무 일정만 말하고 개인 일정은 말하지 마”처럼 적어 둘 수 있어요.</li>
+    <li><b>절대 비밀 막기(누구에게도 말하지 않는 것)</b> — <b>정보 공개 범위 설정 → 누구에게도 말하지 않는 것</b>에 가족·건강·상담처럼 어떤 사람에게도 절대 말하지 말아야 할 주제를 적어 둡니다.</li>
+    <li><b>연결 앱별 공개 끄기</b> — 같은 화면의 <b>연결된 앱 및 서비스</b>에서 “구글 메일 내용은 다른 피클과 대화할 때 읽지 않기”처럼 앱 단위로도 잠글 수 있어요.</li>
+  </ol>
+
+  <h3>④ 동료 선생님과 피클 친구 맺기</h3>
+  <p class="pathline"><span class="path"><b>왼쪽 위 메뉴(≡)</b><i>→</i><b>연락처</b><i>→</i><b>연락처 추가</b></span></p>
+  <div class="prompt">
+    <div class="bar"><span>피클끼리 약속 시간 물어보기<small>친구 연결 후</small></span><button type="button" class="copy">복사</button></div>
+    <pre>연락처에 있는 <mark class="fill">[OOO 선생님]</mark> 피클한테 다음 주 중에 점심 같이 먹을 수 있는 요일이 언제인지 물어봐 줘.</pre>
+  </div>
+</section>
+
+<!-- ═══════════ P5 ═══════════ -->
+<section id="s18" hidden>
+  <h2><span class="no">P5</span>HTML 만들고 Netlify 배포하기 <span class="tm">웹 주소 만들기 · 마무리</span></h2>
+  <p class="meta">피클로 웹페이지 만들기 → Netlify 10초 배포 → 주소 변경 &amp; 로고 없애기</p>
+  <p class="lead">피클에게 <b>단일 HTML 파일</b>을 만들어 달라고 한 뒤, <b>Netlify(네트리파이)</b>에 끌어다 놓으면 10초 만에 누구나 열 수 있는 웹 주소가 생깁니다.</p>
+
+  <h3>1단계 · 피클에게 HTML 웹페이지 만들어 달라고 하기</h3>
+  <div class="prompt">
+    <div class="bar"><span>수업용 타이머 + 랜덤 발표자 뽑기 HTML<small>만들기</small></span><button type="button" class="copy">복사</button></div>
+    <pre>교실 프로젝터랑 스마트폰 둘 다 잘 보이는 '모둠 발표 타이머 + 랜덤 발표자 뽑기' 웹페이지를 예쁜 파스텔 디자인의 단일 HTML 파일로 만들어 줘.
+별도 설치 없이 브라우저에서 바로 열리게 해 주고, 맨 아래 제작자 로고나 불필요한 푸터 문구는 넣지 마.</pre>
+  </div>
+  <div class="prompt">
+    <div class="bar"><span>학급·동아리 안내 페이지 HTML<small>만들기</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[우리 반/동아리]</mark> 소개랑 이번 달 주요 일정, 공지사항을 한눈에 볼 수 있는 모바일용 안내 페이지를 깔끔한 HTML 파일 하나로 만들어 줘.</pre>
+  </div>
+
+  <h3>2단계 · Netlify Drop으로 10초 만에 배포하기</h3>
+  <ol class="steps">
+    <li>피클이 만들어 준 <code>.html</code> 파일을 내 컴퓨터(또는 폰)에 저장합니다. (파일 이름을 <b><code>index.html</code></b>로 바꾸고, 빈 폴더 하나에 넣어 두면 가장 깔끔해요.)</li>
+    <li>브라우저에서 <b><a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a></b>에 접속해 구글/깃허브 계정으로 로그인합니다.</li>
+    <li>점선 네모 칸 안에 <b><code>index.html</code>이 들어 있는 폴더</b>(또는 파일)를 그대로 끌어다 놓으면 5초 뒤 <code>https://랜덤이름.netlify.app</code> 주소가 만들어집니다.</li>
+  </ol>
+
+  <h3>3단계 · Netlify 주소(사이트 이름) 예쁘게 바꾸기</h3>
+  <ol class="steps">
+    <li>배포된 사이트 관리 화면으로 들어가 왼쪽 메뉴에서 <b>Site configuration</b>(또는 <b>Domain management</b>)을 누릅니다.</li>
+    <li><b>Site details → Change site name</b> 버튼을 누릅니다.</li>
+    <li>원하는 영문 주소(예: <code>class-timer-2026</code>)를 입력하고 저장하면 즉시 <b><code>https://class-timer-2026.netlify.app</code></b>으로 바뀝니다.</li>
+  </ol>
+
+  <h3>4단계 · Netlify 하단 로고·검은 바 없애는 법</h3>
+  <div class="box butter">
+    <b class="t">Netlify는 무료 플랜에서도 HTML 안에 강제로 로고를 박지 않아요!</b>
+    <p>혹시 아래에 무언가 뜬다면 아래 두 가지 중 하나입니다.</p>
+  </div>
+  <div class="tbl">
+    <table>
+      <tr><th>보이는 것</th><th>없애는 방법</th></tr>
+      <tr><td><b>페이지 맨 아래 작은 글씨/로고</b><br>(예: Made with…, 푸터 아이콘)</td><td>AI가 HTML 코드의 <code>&lt;footer&gt;</code>에 적어 넣은 것입니다.<br>피클에게 <b>“맨 아래 푸터 로고랑 제작 문구 다 지워서 다시 줘”</b>라고 하면 바로 사라집니다.</td></tr>
+      <tr><td><b>화면 맨 아래 검은색 Netlify 바</b><br>(댓글·미리보기 도구 아이콘)</td><td><b>로그인한 제작자 본인에게만 보이는</b> Netlify Drawer예요. 학생이나 다른 사람 화면(시크릿 창)에서는 원래 안 보입니다!<br>내 화면에서도 끄려면 <b>Site configuration → Build &amp; deploy → Netlify Drawer</b>를 <b>Disable(끄기)</b>로 바꾸세요.</td></tr>
+    </table>
+  </div>
+
+  <footer>
     © 교원 연수용 · 피클 활용 가이드 · 이 자료는 HTML 파일 하나로 만들어졌습니다<br>
     화면 이름은 피클 앱의 한국어 표기를 따랐고, 앱 기능은 안내 시점의 화면을 기준으로 정리했습니다.
   </footer>
@@ -774,7 +988,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     for(var k=0;k<SECTIONS.length;k++){ if(SECTIONS[k].id===id){i=k;break;} }
     if(i<0)i=0;
     SECTIONS.forEach(function(s,k){s.hidden=(k!==i);});
-    LINKS.forEach(function(a,k){a.classList.toggle("on",k===i); if(k===i)a.setAttribute("aria-current","step");else a.removeAttribute("aria-current");});
+    LINKS.forEach(function(a,k){a.classList.toggle("on",k===i);});
     var pt=document.getElementById("prog-t");
     if(pt)pt.textContent=(i+1)+" / "+SECTIONS.length;
     var pb=document.getElementById("prog-bar");
@@ -820,8 +1034,8 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   });
   window.addEventListener("hashchange",function(){ if(location.hash) show(location.hash.slice(1),false); });
   document.addEventListener("keydown",function(e){
-    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.isContentEditable)return;
-    if(/INPUT|SELECT|TEXTAREA|SUMMARY|BUTTON|A/.test(e.target.tagName))return;
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(/INPUT|SELECT|TEXTAREA|SUMMARY/.test(e.target.tagName))return;
     var i=-1; for(var k=0;k<SECTIONS.length;k++){ if(!SECTIONS[k].hidden){i=k;break;} }
     if(e.key==="ArrowRight"&&i<SECTIONS.length-1){ show(SECTIONS[i+1].id,true); }
     if(e.key==="ArrowLeft"&&i>0){ show(SECTIONS[i-1].id,true); }
