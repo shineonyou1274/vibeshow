@@ -68,9 +68,11 @@ main{padding-block:34px 60px;padding-inline:clamp(16px,4vw,56px)}
 .prog i{display:block;height:100%;width:7%;background:linear-gradient(90deg,var(--pink),var(--butter),var(--mint));transition:width .3s}
 
 section{max-width:880px}
-section[hidden]{display:none}
-main section[hidden]:target{display:block}
-main:has(section:target) section#s00:not(:target){display:none}
+/* 한 번에 한 절만 — hidden 속성과 .off 클래스 두 겹으로 잠그고, 어떤 규칙에도 덮이지 않게 !important */
+section[hidden],section.off{display:none!important}
+/* 스크립트가 아직/아예 돌지 않을 때만: 주소의 #s04 같은 해시로 그 절 하나를 엽니다 */
+html:not(.js) main section[hidden]:target{display:block!important}
+html:not(.js) main:has(section:target) section#s00:not(:target){display:none!important}
 section h2{font-weight:800;font-size:clamp(21px,2.6vw,27px);line-height:1.35;margin:0 0 6px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;text-wrap:balance;color:#4a3d5c;letter-spacing:-.02em}
 section h2 .no{font-family:var(--f-mono);font-size:13px;font-weight:700;color:#fff;background:var(--pink);padding:3px 11px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 2px 0 #e06b8c;letter-spacing:0}
 section h2 .tm{font-family:var(--f-mono);font-size:12px;font-weight:400;color:var(--muted);background:#fff;border:2px solid var(--line);border-radius:999px;padding:1px 10px}
@@ -179,7 +181,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 @media print{
   .rail,.nav2,.tools,.prog,button.copy,.head .legend{display:none!important}
   .shell{display:block} main{padding:0}
-  section[hidden]{display:block!important}
+  section[hidden],section.off{display:block!important}
   section{break-before:auto;max-width:none;margin-bottom:9mm}
   section h2,section h3{break-after:avoid}
   body{background:#fff;color:#000;font-size:11.5pt;line-height:1.7;background-image:none}
@@ -414,6 +416,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <ol>
       <li><b>[둘러보기]</b>에서 남들 아이디어 <b>1~2개</b> 눌러 시작해 보기</li>
       <li>내 주변 <b>맛집 3곳</b> 비교 시켜 보기</li>
+      <li>회식·부모님 모실 <b>단체 식당</b> 조건 검색 시켜 보기</li>
       <li>주말 <b>1박 2일</b> 일정 짜 보기</li>
       <li>방학 <b>항공권</b> 가격 비교 시켜 보기</li>
     </ol>
@@ -441,6 +444,11 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <div class="bar"><span>맛집 3곳 비교 + 영업 확인<small>공통 · 쉬움</small></span><button type="button" class="copy">복사</button></div>
     <pre>지금 <mark class="fill">[학교/우리 동네 이름]</mark> 근처에서 오늘 <mark class="fill">[저녁]</mark> 먹기 좋은 곳 3군데만 찾아 줘.
 지금 영업 중인지, 주차는 되는지, 대표 메뉴 가격대까지 같이 보고 내가 고르면 전화 예약까지 부탁해도 되지?</pre>
+  </div>
+
+  <div class="prompt">
+    <div class="bar"><span>교직원 12명 회식 · 부모님 모실 식당<small>단체 · 조건 검색</small></span><button type="button" class="copy">복사</button></div>
+    <pre>오늘 저녁 우리 학교 <mark class="fill">[교직원 12명 회식 / 부모님 모시고 갈 가족 식사]</mark> 할 곳 알아봐 줘. 5시 마치고 바로 갈 건데 5시에 문 여는 곳·프라이빗 룸 있는 곳 위주로 실제 예약 가능한지랑 추천 메뉴까지 정리해 줘.</pre>
   </div>
 
   <div class="prompt">
@@ -544,7 +552,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <div class="todo">
     <span class="hd">지금 할 일</span>
     <ol>
-      <li>아래 네 가지 중 <b>내 상황에 맞는 1~2개</b>만 고르기</li>
+      <li>아래 다섯 가지 중 <b>내 상황에 맞는 1~2개</b>만 고르기</li>
       <li>프롬프트 복사해 보내고, 결과만 확인하기</li>
     </ol>
   </div>
@@ -569,15 +577,21 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <pre>내가 <mark class="fill">[넷플릭스/어학 앱]</mark> 구독을 해지하려는데 매번 화면 찾기가 번거로워. 해지 경로 알려 주고, 로그인만 해 주면 네가 대신 취소 단계까지 가 줄 수 있어?</pre>
   </div>
 
+  <div class="prompt">
+    <div class="bar"><span>스포츠 직관 · 공연 · 전시 일정 챙기기<small>E · 취미 · 예매</small></span><button type="button" class="copy">복사</button></div>
+    <pre>이번 주말 <mark class="fill">[프로야구 / K리그 / 콘서트]</mark> 일정이랑 예매 오픈 시간 알려 줘. <mark class="fill">[우리 지역]</mark>에서 가기 편한 경기·공연으로 골라서 티켓 예매 링크랑 근처 맛집도 같이 찾아 줘.</pre>
+  </div>
+
   <p class="oneline"><b>보안 로그인 카드</b>가 뜨면 안심하세요. 비밀번호는 채팅에 노출되지 않고 금고에 저장됩니다.</p>
 
-  <details class="tg"><summary>선택 실습 자세히 — 로그인 카드·구독 해지·택배 추적</summary><div class="in">
+  <details class="tg"><summary>선택 실습 자세히 — 로그인 카드·구독 해지·택배 추적·직관 예매</summary><div class="in">
     <ul>
       <li><b>보안 로그인 카드</b> — 사이트에 처음 들어갈 때 피클이 비밀번호를 채팅으로 묻지 않고 카드를 띄웁니다. 입력한 비밀번호는 대화에 남지 않고 금고에 저장되어, 다음에 같은 사이트를 쓸 때 다시 입력하지 않아도 됩니다.</li>
       <li><b>구매평·적립금</b> — 주문 내역을 확인해 아직 후기를 안 쓴 상품을 찾고, 짧은 후기 초안까지 만들어 줍니다. 올리기 전에 내용을 한 번 확인하세요.</li>
       <li><b>생활 루틴</b> — 반복 알림은 <b>[상단 캐릭터] → 프로필 → 예약한 작업</b>에서 언제든 고치거나 지웁니다. 시간을 바꾸고 싶을 때 다시 말로 부탁해도 됩니다.</li>
       <li><b>택배 추적</b> — 운송장 번호만 있으면 조회하고, 도착하거나 배송에 문제가 생겼을 때 알려 줍니다. 택배사 이름을 몰라도 번호로 찾는 경우가 많습니다.</li>
       <li><b>구독 해지</b> — 사이트마다 해지 화면이 달라 시간이 걸리는 일입니다. 피클이 경로를 찾아 안내하고, 로그인한 뒤 단계까지 함께 갑니다. <b>최종 결제·해지 확인은 본인이</b> 누르는 것이 안전합니다.</li>
+      <li><b>직관·공연 예매</b> — 주말 경기·공연 일정과 예매 오픈 시간을 한 번에 정리해 줍니다. 우리 지역에서 가기 편한 곳으로 골라 주고, 예매 링크와 근처 식당까지 같이 붙여 줍니다. <b>결제는 본인이</b> 마무리하세요.</li>
     </ul>
   </div></details>
 </section>
@@ -591,6 +605,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <span class="hd">지금 할 일</span>
     <ol>
       <li><b>아침 브리핑</b> 예약 걸기</li>
+      <li>기차표·콘서트·경기 <b>예매 오픈 알림</b> 걸기</li>
       <li>연락처 친구 피클에게 <b>전언</b> 보내 보기</li>
       <li><b>빈 점검표 엑셀</b>과 <b>안내문 문서</b> 받아 보기</li>
     </ol>
@@ -601,6 +616,11 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     <pre>매일 아침 <mark class="fill">[7시 30분]</mark>에 오늘 <mark class="fill">[우리 지역]</mark> 날씨(기온·비 여부·미세먼지)랑 내 일정 중 시간이 정해진 것만 짧게 정리해서 알려 줘.</pre>
   </div>
   <p><span class="path"><b>상단 캐릭터</b><i>→</i><b>프로필</b><i>→</i><b>예약한 작업</b></span> 에서 확인·수정·삭제할 수 있습니다.</p>
+
+  <div class="prompt">
+    <div class="bar"><span>기차표 · 콘서트 · 스포츠 예매 알림<small>예약 · 티켓팅</small></span><button type="button" class="copy">복사</button></div>
+    <pre><mark class="fill">[추석 KTX 예매 / 다음 달 콘서트 티켓 / 프로야구 한국시리즈]</mark> 예매 오픈일 찾아서 하루 전에 알림 걸어 주고, 당일 오픈 10분 전에 미리 알려 줘. 내가 사이트 로그인해 두면 오픈 정각에 <mark class="fill">[창가 2자리]</mark> 예매 대기까지 같이 준비해 줘.</pre>
+  </div>
 
   <div class="prompt">
     <div class="bar"><span>피클끼리 점심 약속 물어보기<small>연락처 연결 후</small></span><button type="button" class="copy">복사</button></div>
@@ -632,6 +652,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
   <details class="tg"><summary>예약 작업·친구 전언·문서가 실제로 움직이는 방식</summary><div class="in">
     <ul>
       <li><b>예약 작업</b> — 정해 둔 시각에 피클이 <b>먼저</b> 말을 건네는 방식입니다. 결과는 대화방에 남으므로 놓쳐도 나중에 볼 수 있고, 목록은 <b>[상단 캐릭터] → 프로필 → 예약한 작업</b>에서 확인·수정·삭제합니다.</li>
+      <li><b>정각 예매·티켓팅</b> — 오픈일을 먼저 찾아 <b>하루 전·오픈 10분 전</b>으로 알림을 걸어 두면, 수업 중에도 때를 놓치지 않습니다. 로그인해 둔 사이트라면 정각에 예매 화면까지 준비해 두고, <b>결제는 본인이</b> 마무리합니다.</li>
       <li><b>친구 전언</b> — 내 피클이 상대 피클과 직접 이야기하고, 상대 피클은 <b>02번에서 정한 공개 범위 안에서만</b> 답합니다. 답이 도착하면 알림으로 알려 주므로 알림 설정에서 <b>{이름}하고 다른 피클의 대화</b>를 켜 두시기 바랍니다.</li>
       <li><b>연락처 추가</b> — 초대 링크로 들어오셨다면 강사와는 이미 연결되어 있습니다. 옆자리 선생님은 피클 ID나 전화번호로 추가합니다.</li>
       <li><b>문서 파일</b> — 워드(.docx)·PDF·엑셀(.xlsx)로 받아 인쇄하거나 그대로 공유할 수 있습니다. 받은 파일은 <b>하단 탭 [보관함]</b>에 날짜별로 남습니다.</li>
@@ -761,6 +782,8 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
 <script>
 (function(){
   "use strict";
+  /* 스크립트가 돌고 있다는 표시 — 해시만으로 절을 여는 CSS 보정은 이때 꺼집니다 */
+  document.documentElement.classList.add("js");
   /* ── 단계 전환 ── */
   var SECTIONS=[].slice.call(document.querySelectorAll("main section"));
   var LINKS=[].slice.call(document.querySelectorAll("#menu a"));
@@ -769,7 +792,7 @@ footer{max-width:880px;margin-top:40px;font-size:12.5px;color:var(--muted);font-
     var i=-1;
     for(var k=0;k<SECTIONS.length;k++){ if(SECTIONS[k].id===id){i=k;break;} }
     if(i<0)i=0;
-    SECTIONS.forEach(function(s,k){s.hidden=(k!==i);});
+    SECTIONS.forEach(function(s,k){ var off=(k!==i); s.hidden=off; s.classList.toggle("off",off); });
     LINKS.forEach(function(a,k){a.classList.toggle("on",k===i);});
     var pt=document.getElementById("prog-t");
     if(pt)pt.textContent=(i+1)+" / "+SECTIONS.length;
